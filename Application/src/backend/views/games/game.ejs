@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/game.css" />
+
+  <title>Game <%= id %>
+  </title>
+</head>
+
+<body data-game-id="<%= id %>" data-user-id="<%= currentUserid %>">
+  <!-- Welcome / Game Info -->
+  <div class="welcome-container">
+    <div class="header">
+      <div>
+        <div class="game-info">
+          <%= name %> with max players <%= capacity %>, created at
+              <%= (new Date(created_at)).toLocaleDateString() %> by
+                <%= host_username %>
+        </div>
+      </div>
+      <a href="/lobby" class="back-btn">Leave Game</a>
+    </div>
+  </div>
+
+
+  <!-- Game Container -->
+  <div class="game-container">
+    <!-- Opponents Area -->
+    <div class="opponents-area" id="other-players">
+      <!-- Dynamic opponent rendering handled by games-UI.ts -->
+    </div>
+
+    <!-- Center Play Area -->
+    <div class="play-area">
+      <!-- Direction Indicator -->
+      <div class="direction-indicator">
+        <span id="directionText">Playing</span>
+        <span class="direction-arrow" id="directionArrow">→</span>
+      </div>
+
+      <!-- Draw Pile -->
+      <div class="pile-container">
+        <div class="pile-cards">
+          <div class="draw-pile-stack" id="drawPile">
+            <div class="draw-pile-card"></div>
+          </div>
+        </div>
+        <div class="pile-label" id="drawPileCount">
+          Draw Pile
+        </div>
+      </div>
+
+      <!-- Discard Pile -->
+      <div class="pile-container">
+        <div class="pile-cards">
+          <div class="discard-pile-stack">
+            <div class="discard-pile-shadow"></div>
+            <div id="discardCard" class="uno-card card-red">7</div>
+          </div>
+          <!-- Notification-->
+          <div id="notification-container"></div>
+        </div>
+        <div class="pile-label">Discard</div>
+      </div>
+    </div>
+
+
+    <!-- Turn Indicator -->
+    <div class="turn-indicator">
+      <div id="turnText" class="turn-text">Loading...</div>
+    </div>
+
+
+    <!-- Player Hand -->
+    <div class="player-hand-container">
+      <div class="hand-header">
+        <div class="hand-info">
+          Your Hand (<span id="playerCardCount">7</span> cards)
+        </div>
+        <div class="hand-actions">
+          <button id="playCardBtn" class="play-card-btn">
+            Play Card
+          </button>
+        </div>
+      </div>
+      <div class="player-cards" id="playerCards">
+        <div class="player-card-wrapper" style="display: none;">
+          <div class="uno-card player-card"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Color Picker Modal -->
+  <div class="color-picker-overlay" id="colorPickerOverlay">
+    <div class="color-picker">
+      <h2 class="color-picker-title">Choose a Color</h2>
+      <div class="color-options">
+        <div class="color-option red">🔴</div>
+        <div class="color-option blue">🔵</div>
+        <div class="color-option green">🟢</div>
+        <div class="color-option yellow">🟡</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Winner/Game over screen-->
+  <div class="gameover-overlay" id="gameover-overlay">
+    <div class="gameover-modal">
+      <h2 id="gameover-title">Game over!</h2>
+      <p id="gameover-message"> Player X has won the game.</p>
+      <button id="gameover-closeBtn" class="gameover-closeBtn">Exit game</button>
+    </div>
+  </div>
+
+  <!-- In-game Chat Popup -->
+  <button id="gameChatToggle" class="game-chat-toggle">
+    Chat
+  </button>
+
+  <div id="gameChatWindow" class="game-chat-window hidden">
+    <div class="game-chat-header">
+      <span>Game Chat</span>
+      <button id="gameChatClose" class="chat-close-btn">✕</button>
+    </div>
+
+    <div id="gameChatMessages" class="game-chat-messages">
+    </div>
+
+    <form id="gameChatForm" class="game-chat-form">
+      <input id="gameChatInput" type="text" placeholder="Type a message..." autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script type="module" src="/js/game.js"></script>
+  <script type="module" src="/js/ingameChat.js"></script>
+
+</body>
+
+</html>

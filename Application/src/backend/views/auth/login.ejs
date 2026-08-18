@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title></title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log In</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/css/login.css">
+  </head>
+  <body>
+    <div class="login-card" role="main">
+      <h1>Log In</h1>
+      <form method="post" action="/auth/login">
+        <% if(locals.error) { %>
+        <p class="error"><%= locals.error %></p>
+        <% } %>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" type="text" name="username" />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" name="password" />
+        </div>
+
+        <div class="actions">
+          <button type="submit">Login</button>
+          <a class="signup-link" href="/auth/signup">Create an account</a>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

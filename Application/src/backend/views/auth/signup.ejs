@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/css/signup.css">
+  </head>
+  <body>
+    <div class="login-card" role="main">
+      <h1>Sign Up</h1>
+      <form method="post" action="/auth/signup">
+        <% if(locals.error) { %>
+        <p class="error"><%= locals.error %></p>
+        <% } %>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" type="text" name="username" />
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" name="email" />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" name="password" />
+        </div>
+
+        <div class="actions">
+          <button type="submit">Create Account</button>
+          <a class="login-link" href="/auth/login">Login</a>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
