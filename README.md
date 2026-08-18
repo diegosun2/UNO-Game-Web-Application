@@ -10,7 +10,7 @@ The application allows users to create accounts, create and join game lobbies, p
 
 The application is deployed using **Render** and can be accessed here:
 
-**[Play UNO](YOUR-RENDER-URL)**
+**[Play UNO](https://uno-game-web-application.onrender.com/)**
 
 > The application may take a few moments to load if the Render service has been inactive.
 
